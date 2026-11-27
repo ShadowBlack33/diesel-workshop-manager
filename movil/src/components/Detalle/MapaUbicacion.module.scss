@@ -1,0 +1,15 @@
+.mapa {
+  margin-top: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--hd-borde);
+}
+
+.enlace {
+  display: block;
+  padding: 7px 10px;
+  font-size: 11px;
+  color: var(--hd-dorado);
+  background: var(--hd-tarjeta-2);
+  text-decoration: none;
+}

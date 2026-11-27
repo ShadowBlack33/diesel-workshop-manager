@@ -1,0 +1,37 @@
+.etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.qr {
+  width: 104px;
+  height: 104px;
+  border-radius: 10px;
+  background: #fff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.textos {
+  min-width: 0;
+
+  ion-button {
+    margin: 0;
+    --border-radius: 8px;
+    text-transform: none;
+  }
+}
+
+.titulo {
+  margin: 0 0 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.ayuda {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--hd-texto-tenue);
+  line-height: 1.4;
+}
