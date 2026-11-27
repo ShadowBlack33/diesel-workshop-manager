@@ -1,0 +1,30 @@
+.buscador {
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.filtro {
+  --padding-start: 12px;
+  --padding-end: 10px;
+  min-height: 42px;
+  font-size: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--hd-borde);
+  background: var(--hd-tarjeta);
+}
+
+.error {
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #F5A3A2;
+  background: rgba(226, 75, 74, 0.12);
+  margin: 0 0 12px;
+}
