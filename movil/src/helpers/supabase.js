@@ -4,8 +4,8 @@ import { createClient } from '@supabase/supabase-js'
 // Los datos se leen y escriben a través de la API propia (Next.js),
 // así cada acción pasa por el login y los permisos por rol.
 
-const url = import.meta.env.VITE_SUPABASE_URL
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY
+const url = (import.meta.env.VITE_SUPABASE_URL || '').trim()
+const key = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim()
 
 export const CANAL_TALLER = 'taller-diesel'
 
@@ -17,6 +17,17 @@ export const EVENTOS = [
   'foto_cambio',
 ]
 
-export const supabase = url && key && !key.startsWith('pega-aqui')
+/** La llave es válida si existe y no es el texto de ejemplo del .env.example */
+function llaveValida(valor) {
+  return valor.length > 20 && !/pega[_-]?aqui/i.test(valor)
+}
+
+export const tiempoRealConfigurado = /^https:\/\/.+\.supabase\.co$/.test(url) && llaveValida(key)
+
+if (!tiempoRealConfigurado) {
+  console.warn('[HD Taller] Tiempo real desactivado: revisa VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en el .env')
+}
+
+export const supabase = tiempoRealConfigurado
   ? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
   : null
