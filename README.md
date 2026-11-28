@@ -21,7 +21,7 @@ App móvil + backend propio para que técnicos, secretaria y gerentes sigan cada
 ![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-[**📱 App en vivo**](https://hd-taller-movil.vercel.app) · [**🖥️ Panel web / API**](https://hd-taller-backend.vercel.app) · [**🎨 Prototipo (Lovable)**](#-enlaces) · [**📄 Documento final**](docs/DOCUMENTO_FINAL.md)
+[**📱 App en vivo**](https://hd-taller-movil.vercel.app) · [**🖥️ Panel web / API**](https://hd-taller-backend.vercel.app) · [**🎨 Prototipo (Lovable)**](https://wrench-order-tracker.lovable.app) · [**📄 Documento final**](docs/DOCUMENTO_FINAL.md)
 
 </div>
 
@@ -271,5 +271,5 @@ Proyecto final del curso **Desarrollo de Software para Plataformas Móviles** ·
 
 - 📱 **App en vivo:** https://hd-taller-movil.vercel.app
 - 🖥️ **Panel web / API:** https://hd-taller-backend.vercel.app
-- 🎨 **Prototipo (Lovable):** _pegar enlace aquí_
+- 🎨 **Prototipo (Lovable):** [wrench-order-tracker.lovable.app](https://wrench-order-tracker.lovable.app)
 - 📄 **Documento final:** [`docs/DOCUMENTO_FINAL.md`](docs/DOCUMENTO_FINAL.md)
