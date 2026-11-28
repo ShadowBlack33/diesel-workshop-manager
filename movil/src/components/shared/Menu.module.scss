@@ -1,0 +1,129 @@
+.menu {
+  --background: var(--hd-fondo);
+  --width: 290px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(20px + env(safe-area-inset-top)) 20px 18px;
+  border-bottom: 1px solid var(--hd-borde);
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--hd-tarjeta);
+  border: 1px solid var(--hd-borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--hd-dorado);
+  letter-spacing: -0.5px;
+
+  span { color: #C0C4CC; }
+}
+
+.empresa {
+  margin: 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.lema {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--hd-texto-tenue);
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 14px 8px;
+  padding: 12px;
+  border-radius: var(--hd-radio);
+  background: var(--hd-tarjeta);
+  border: 1px solid var(--hd-borde);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1A1A2E;
+  color: var(--hd-dorado);
+  border: 1px solid var(--hd-dorado);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.datos {
+  min-width: 0;
+}
+
+.nombre {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rol {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--hd-tarjeta-2);
+  color: var(--hd-texto-suave);
+}
+
+.gerente    { background: rgba(212, 175, 55, 0.15); color: var(--hd-dorado); }
+.secretaria { background: rgba(96, 165, 250, 0.15); color: #93C5FD; }
+.tecnico    { background: rgba(111, 174, 38, 0.15); color: #A3D468; }
+
+.lista {
+  background: transparent;
+  padding: 8px 10px;
+}
+
+.item {
+  --background: transparent;
+  --border-radius: 10px;
+  --color: var(--hd-texto-suave);
+  --min-height: 46px;
+  margin-bottom: 2px;
+  font-size: 15px;
+
+  ion-icon { color: var(--hd-texto-tenue); }
+}
+
+.activo {
+  --background: var(--hd-tarjeta);
+  --color: var(--hd-texto);
+
+  ion-icon { color: var(--hd-dorado); }
+}
+
+.pie {
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hd-borde);
+  background: var(--hd-fondo);
+}
+
+.salir {
+  --background: transparent;
+  --color: #F28B8A;
+  --border-radius: 10px;
+
+  ion-icon { color: #F28B8A; }
+}

@@ -1,0 +1,96 @@
+.nota {
+  border-left: 3px solid var(--hd-borde);
+  background: var(--hd-fondo);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.conAudio {
+  border-left-color: #8B7CF6;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.autor {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.etapa {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--hd-tarjeta-2);
+  color: var(--hd-texto-suave);
+  border: 1px solid var(--hd-borde);
+}
+
+.hora {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--hd-texto-tenue);
+}
+
+.texto {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.audio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+
+  ion-icon {
+    color: #A99CF8;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  audio {
+    width: 100%;
+    height: 36px;
+  }
+}
+
+.ubicacion {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--hd-texto-suave);
+  margin: 8px 0 0;
+}
+
+.acciones {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: inherit;
+    font-size: 12px;
+    background: none;
+    border: none;
+    padding: 4px 0;
+    color: var(--hd-texto-tenue);
+    cursor: pointer;
+  }
+}
+
+.borrar {
+  color: #E58483 !important;
+}

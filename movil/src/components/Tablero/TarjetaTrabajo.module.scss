@@ -1,0 +1,110 @@
+.tarjeta {
+  --color-estado: var(--hd-borde);
+  position: relative;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--hd-texto);
+  background: var(--hd-tarjeta);
+  border: 1px solid var(--hd-borde);
+  border-left: 4px solid var(--color-estado);
+  border-radius: var(--hd-radio);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.pendiente { --color-estado: var(--hd-pendiente); }
+.en_proceso { --color-estado: var(--hd-proceso); }
+.listo     { --color-estado: var(--hd-listo); }
+.entregado { --color-estado: var(--hd-entregado); }
+
+.urgente {
+  background: color-mix(in srgb, var(--hd-pendiente) 7%, var(--hd-tarjeta));
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.numero {
+  font-size: 12px;
+  color: var(--hd-texto-tenue);
+  font-weight: 600;
+}
+
+.alerta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #F5A3A2;
+}
+
+.tipo {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.vehiculo { background: rgba(59, 130, 246, 0.15); color: #93C5FD; }
+.pieza    { background: rgba(139, 92, 246, 0.18); color: #C4B5FD; }
+
+.cliente {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.objeto {
+  margin: 2px 0 8px;
+  font-size: 13px;
+  color: var(--hd-texto-suave);
+}
+
+.servicios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.servicio {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--hd-tarjeta-2);
+  color: var(--hd-texto-suave);
+}
+
+.mas {
+  font-size: 11px;
+  color: var(--hd-texto-tenue);
+  align-self: center;
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--hd-texto-tenue);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+.sinAsignar {
+  color: #F5A3A2;
+}

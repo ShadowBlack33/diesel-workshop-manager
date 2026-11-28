@@ -1,0 +1,81 @@
+.caja {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: var(--hd-radio);
+  border: 1px dashed rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hd-dorado);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  ion-icon { font-size: 16px; }
+}
+
+.ayuda {
+  margin: 6px 0 12px;
+  font-size: 12px;
+  color: var(--hd-texto-suave);
+
+  b { color: var(--hd-texto); }
+}
+
+.lista {
+  display: grid;
+  gap: 8px;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--hd-borde);
+  background: var(--hd-tarjeta);
+  color: var(--hd-texto);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+  font: inherit;
+
+  &:active { transform: scale(0.98); }
+  &:hover  { border-color: var(--hd-dorado); }
+  &:disabled { opacity: 0.5; }
+}
+
+.icono {
+  font-size: 20px;
+  flex-shrink: 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--hd-tarjeta-2);
+}
+
+.gerente .icono    { color: var(--hd-dorado); }
+.secretaria .icono { color: #93C5FD; }
+.tecnico .icono    { color: #A3D468; }
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rol {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.descripcion {
+  font-size: 12px;
+  color: var(--hd-texto-tenue);
+}

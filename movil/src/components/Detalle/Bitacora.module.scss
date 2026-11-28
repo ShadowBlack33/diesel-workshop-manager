@@ -1,0 +1,121 @@
+.formulario {
+  border-top: 1px solid var(--hd-borde);
+  margin-top: 6px;
+  padding-top: 12px;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+
+  > span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--hd-texto-suave);
+  }
+}
+
+.etapa {
+  --padding-start: 12px;
+  --padding-end: 8px;
+  min-height: 34px;
+  font-size: 13px;
+  border: 1px solid var(--hd-borde);
+  border-radius: 8px;
+  background: var(--hd-fondo);
+  max-width: 170px;
+}
+
+.texto {
+  --background: var(--hd-fondo);
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 10px;
+  border: 1px solid var(--hd-borde);
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.grabando {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #F5A3A2;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(226, 75, 74, 0.12);
+  margin-bottom: 10px;
+}
+
+.puntoRojo {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hd-pendiente);
+  animation: parpadeo 1s infinite;
+}
+
+@keyframes parpadeo {
+  50% { opacity: 0.25; }
+}
+
+.previa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+
+  audio {
+    flex: 1;
+    height: 38px;
+  }
+
+  button {
+    background: none;
+    border: none;
+    color: #E58483;
+    font-size: 26px;
+    padding: 0;
+    display: grid;
+    cursor: pointer;
+  }
+}
+
+.error {
+  font-size: 12px;
+  color: #F5A3A2;
+  margin: 0 0 10px;
+}
+
+.toggle {
+  --track-background-checked: var(--hd-dorado);
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.toggleTexto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--hd-texto-suave);
+  white-space: normal;
+}
+
+.botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  ion-button {
+    margin: 0;
+    --border-radius: 10px;
+    text-transform: none;
+    font-weight: 600;
+  }
+}

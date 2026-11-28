@@ -1,0 +1,77 @@
+.saludo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
+
+.filtros {
+  display: flex;
+  gap: 6px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--hd-borde);
+  background: transparent;
+  color: var(--hd-texto-tenue);
+  cursor: pointer;
+}
+
+.chipActivo {
+  background: #1A1A2E;
+  border-color: var(--hd-dorado);
+  color: var(--hd-dorado);
+}
+
+.aviso {
+  font-size: 12px;
+  color: var(--hd-texto-tenue);
+  margin: 0 0 10px;
+}
+
+.error {
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #F5A3A2;
+  background: rgba(226, 75, 74, 0.12);
+  margin: 0 0 12px;
+}
+
+.tituloLista {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 4px 0 10px;
+}
+
+.puntoEstado {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.pendiente { background: var(--hd-pendiente); }
+.en_proceso { background: var(--hd-proceso); }
+.listo     { background: var(--hd-listo); }
+
+.cantidad {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--hd-texto-tenue);
+}

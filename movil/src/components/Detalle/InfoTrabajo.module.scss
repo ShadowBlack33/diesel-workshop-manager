@@ -1,0 +1,83 @@
+.cliente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nombreCliente {
+  margin: 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.telefono {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--hd-texto-suave);
+}
+
+.llamar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(111, 174, 38, 0.15);
+  color: #A3D468;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(42, 45, 58, 0.6);
+
+  &:last-child { border-bottom: none; }
+}
+
+.filaTecnico {
+  align-items: center;
+  padding: 2px 0;
+}
+
+.clave {
+  color: var(--hd-texto-tenue);
+  flex-shrink: 0;
+}
+
+.valor {
+  font-weight: 500;
+  text-align: right;
+}
+
+.problema {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--hd-texto);
+}
+
+.vacio {
+  color: var(--hd-texto-tenue);
+  font-style: italic;
+}
+
+.servicios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.servicio {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #93C5FD;
+}

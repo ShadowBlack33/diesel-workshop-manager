@@ -1,0 +1,22 @@
+.header {
+  box-shadow: none;
+}
+
+.toolbar {
+  --background: var(--hd-fondo);
+  --color: var(--hd-texto);
+  --min-height: 58px;
+}
+
+.titulo {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.subtitulo {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--hd-texto-tenue);
+  margin-top: 2px;
+}
