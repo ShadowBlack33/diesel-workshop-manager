@@ -1,0 +1,163 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Rol {
+  gerente
+  secretaria
+  tecnico
+}
+
+enum TipoObjeto {
+  vehiculo
+  pieza
+}
+
+enum EstadoTrabajo {
+  pendiente
+  en_proceso
+  listo
+  entregado
+}
+
+enum TipoServicio {
+  common_rail
+  diagnostico_scanner
+  reparacion_bomba_convencional
+  reparacion_bomba_electronica
+  rectificadora
+  motor
+  mantenimiento_preventivo
+  plantas_electricas
+  turboalimentadores
+  inyectores
+  lavado_tanque
+  heui
+  cummins
+  eup
+}
+
+enum MomentoFoto {
+  entrada
+  proceso
+  salida
+}
+
+enum EtapaBitacora {
+  diagnostico
+  inspeccion
+  reparacion
+  prueba
+  entrega
+}
+
+model Usuario {
+  id           String   @id @default(uuid())
+  nombre       String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  rol          Rol
+  activo       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  trabajosAsignados Trabajo[]  @relation("TecnicoTrabajo")
+  trabajosCreados   Trabajo[]  @relation("CreadorTrabajo")
+  bitacoras         Bitacora[]
+  fotos             Foto[]
+
+  @@map("usuarios")
+}
+
+model Cliente {
+  id        String   @id @default(uuid())
+  nombre    String
+  telefono  String
+  email     String?
+  direccion String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  trabajos Trabajo[]
+
+  @@map("clientes")
+}
+
+model Trabajo {
+  id               String  @id @default(uuid())
+  numero           Int     @default(autoincrement())
+  clienteId        String  @map("cliente_id")
+  tecnicoId        String? @map("tecnico_id")
+  usuarioCreadorId String  @map("usuario_creador_id")
+
+  tipoObjeto      TipoObjeto @map("tipo_objeto")
+  placa           String?
+  descripcionObj  String?    @map("descripcion_objeto")
+  marcaObjeto     String?    @map("marca_objeto")
+  modeloObjeto    String?    @map("modelo_objeto")
+  kilometraje     Int?
+  referenciaPieza String?    @map("referencia_pieza")
+
+  estado          EstadoTrabajo @default(pendiente)
+  descripcionProb String?       @map("descripcion_problema")
+  fechaIngreso    DateTime      @default(now()) @map("fecha_ingreso")
+  fechaEntregaEst DateTime?     @map("fecha_entrega_estimada")
+  fechaCierre     DateTime?     @map("fecha_cierre")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  cliente        Cliente  @relation(fields: [clienteId], references: [id])
+  tecnico        Usuario? @relation("TecnicoTrabajo", fields: [tecnicoId], references: [id])
+  usuarioCreador Usuario  @relation("CreadorTrabajo", fields: [usuarioCreadorId], references: [id])
+
+  servicios ServicioTrabajo[]
+  bitacoras Bitacora[]
+  fotos     Foto[]
+
+  @@map("trabajos")
+}
+
+model ServicioTrabajo {
+  id           String       @id @default(uuid())
+  trabajoId    String       @map("trabajo_id")
+  tipoServicio TipoServicio @map("tipo_servicio")
+  descripcion  String?
+
+  trabajo Trabajo @relation(fields: [trabajoId], references: [id], onDelete: Cascade)
+
+  @@map("servicios_trabajo")
+}
+
+model Bitacora {
+  id        String        @id @default(uuid())
+  trabajoId String        @map("trabajo_id")
+  usuarioId String        @map("usuario_id")
+  notaTexto String?       @map("nota_texto")
+  audioUrl  String?       @map("audio_url")
+  etapa     EtapaBitacora
+  latitud   Float?
+  longitud  Float?
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+
+  trabajo Trabajo @relation(fields: [trabajoId], references: [id], onDelete: Cascade)
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+
+  @@map("bitacora")
+}
+
+model Foto {
+  id        String      @id @default(uuid())
+  trabajoId String      @map("trabajo_id")
+  usuarioId String      @map("usuario_id")
+  urlBlob   String      @map("url_blob")
+  momento   MomentoFoto
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  trabajo Trabajo @relation(fields: [trabajoId], references: [id], onDelete: Cascade)
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+
+  @@map("fotos")
+}

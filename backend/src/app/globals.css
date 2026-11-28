@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold:   #D4AF37;
+  --dark:   #0F1117;
+  --card:   #1A1D27;
+  --border: #2A2D3A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--dark);
+  color: #F1F5F9;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    @apply bg-[#1A1D27] border border-[#2A2D3A] rounded-xl;
+  }
+
+  .btn-primary {
+    @apply bg-[#1a1a2e] text-[#D4AF37] font-medium px-4 py-2 rounded-lg text-sm
+           hover:bg-[#22254a] transition-colors;
+  }
+
+  .btn-secondary {
+    @apply border border-[#2A2D3A] text-zinc-300 px-4 py-2 rounded-lg text-sm
+           hover:bg-[#1A1D27] transition-colors;
+  }
+
+  .input-field {
+    @apply bg-[#0F1117] border border-[#2A2D3A] text-zinc-100 rounded-lg px-3 py-2
+           text-sm placeholder:text-zinc-600 focus:border-[#D4AF37] focus:outline-none
+           transition-colors w-full;
+  }
+
+  .section-title {
+    @apply text-xs font-medium text-zinc-500 uppercase tracking-wider
+           pb-2 border-b border-[#2A2D3A] mb-3;
+  }
+}
