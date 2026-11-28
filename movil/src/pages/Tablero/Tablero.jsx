@@ -8,7 +8,7 @@ import { useAuth } from '../../hooks/useAuth'
 import { useTrabajos } from '../../hooks/useTrabajos'
 import { useVibracion } from '../../hooks/useVibracion'
 import { esUrgente } from '../../helpers/formato'
-import { ESTADOS } from '../../helpers/constantes'
+import { ESTADOS, ESTADOS_ACTIVOS } from '../../helpers/constantes'
 import Cabecera from '../../components/shared/Cabecera'
 import IndicadorTiempoReal from '../../components/shared/IndicadorTiempoReal'
 import ResumenEstados from '../../components/Tablero/ResumenEstados'
@@ -34,13 +34,18 @@ export default function Tablero() {
     return acc
   }, {}), [visibles])
 
-  // Primero las urgentes, luego las más antiguas
-  const lista = useMemo(() => visibles
-    .filter(t => t.estado === estado)
-    .sort((a, b) =>
-      Number(esUrgente(b)) - Number(esUrgente(a)) ||
-      new Date(a.fechaIngreso) - new Date(b.fechaIngreso)),
-  [visibles, estado])
+  // Órdenes de cada estado: primero las urgentes, luego las más antiguas
+  const porEstado = useMemo(() => Object.fromEntries(ESTADOS_ACTIVOS.map(clave => [
+    clave,
+    visibles
+      .filter(t => t.estado === clave)
+      .sort((a, b) =>
+        Number(esUrgente(b)) - Number(esUrgente(a)) ||
+        new Date(a.fechaIngreso) - new Date(b.fechaIngreso)),
+  ])), [visibles])
+
+  const urgentes = useMemo(() => visibles.filter(esUrgente).length, [visibles])
+  const hoy = new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' })
 
   async function refrescar(e) {
     await recargar()
@@ -67,22 +72,39 @@ export default function Tablero() {
           <IonRefresherContent />
         </IonRefresher>
 
-        <div className="hd-contenedor">
-          <div className={styles.saludo}>
-            <h2>Hola, {primerNombre}</h2>
-            <div className={styles.filtros}>
+        <div className={`hd-contenedor ${styles.ancho}`}>
+          <section className={styles.hero}>
+            <div className={styles.heroTexto}>
+              <p className={styles.fecha}>{hoy}</p>
+              <h2>Hola, {primerNombre}</h2>
+              <p className={styles.resumen}>
+                <strong>{visibles.length}</strong> {visibles.length === 1 ? 'orden activa' : 'órdenes activas'}
+                {urgentes > 0 && <> · <span className={styles.resumenUrgente}>{urgentes} {urgentes === 1 ? 'urgente' : 'urgentes'}</span></>}
+                {(conteos.listo ?? 0) > 0 && <> · {conteos.listo} {conteos.listo === 1 ? 'lista' : 'listas'} para entregar</>}
+              </p>
+            </div>
+            <div className={styles.filtros} role="group" aria-label="Filtrar órdenes">
               <button
                 className={`${styles.chip} ${!soloMios ? styles.chipActivo : ''}`}
+                aria-pressed={!soloMios}
                 onClick={() => setSoloMios(false)}>
                 Todas
               </button>
               <button
                 className={`${styles.chip} ${soloMios ? styles.chipActivo : ''}`}
+                aria-pressed={soloMios}
                 onClick={() => setSoloMios(true)}>
                 Asignadas a mí
               </button>
             </div>
-          </div>
+            {visibles.length > 0 && (
+              <div className={styles.barra} aria-hidden="true">
+                {ESTADOS_ACTIVOS.map(clave => (conteos[clave] ?? 0) > 0 && (
+                  <span key={clave} className={styles[clave]} style={{ flexGrow: conteos[clave] }} />
+                ))}
+              </div>
+            )}
+          </section>
 
           {desdeCache && !error && <p className={styles.aviso}>Actualizando…</p>}
           {error && (
@@ -91,31 +113,47 @@ export default function Tablero() {
             </p>
           )}
 
-          <ResumenEstados conteos={conteos} seleccionado={estado} alSeleccionar={elegirEstado} />
+          <div className={styles.selector}>
+            <ResumenEstados conteos={conteos} seleccionado={estado} alSeleccionar={elegirEstado} />
+          </div>
 
-          <p className={styles.tituloLista}>
-            <span className={`${styles.puntoEstado} ${styles[estado]}`} />
-            {ESTADOS[estado].label}
-            <span className={styles.cantidad}>{lista.length}</span>
-          </p>
+          {/* En el celular se ve la columna elegida; en pantallas anchas, las tres como kanban */}
+          <div className={styles.kanban}>
+            {ESTADOS_ACTIVOS.map(clave => {
+              const lista = porEstado[clave]
+              return (
+                <section
+                  key={clave}
+                  className={`${styles.columna} ${clave === estado ? styles.columnaActiva : ''}`}
+                  aria-label={ESTADOS[clave].label}>
+                  <p className={styles.tituloLista}>
+                    <span className={`${styles.puntoEstado} ${styles[clave]}`} />
+                    {ESTADOS[clave].label}
+                    <span className={styles.cantidad}>{lista.length}</span>
+                  </p>
 
-          {cargando && trabajos.length === 0 ? (
-            [1, 2, 3].map(i => (
-              <div key={i} className="hd-card">
-                <IonSkeletonText animated style={{ width: '30%' }} />
-                <IonSkeletonText animated style={{ width: '70%' }} />
-                <IonSkeletonText animated style={{ width: '50%' }} />
-              </div>
-            ))
-          ) : lista.length === 0 ? (
-            <div className="hd-vacio">
-              No hay órdenes en “{ESTADOS[estado].label}”{soloMios ? ' asignadas a ti' : ''}.
-            </div>
-          ) : (
-            lista.map(t => (
-              <TarjetaTrabajo key={t.id} trabajo={t} alTocar={() => router.push(`/trabajo/${t.id}`)} />
-            ))
-          )}
+                  {cargando && trabajos.length === 0 ? (
+                    [1, 2, 3].map(i => (
+                      <div key={i} className={`hd-card ${styles.esqueleto}`}>
+                        <IonSkeletonText animated style={{ width: '30%' }} />
+                        <IonSkeletonText animated style={{ width: '70%' }} />
+                        <IonSkeletonText animated style={{ width: '50%' }} />
+                      </div>
+                    ))
+                  ) : lista.length === 0 ? (
+                    <div className={styles.vacio}>
+                      <span className={`${styles.vacioPunto} ${styles[clave]}`} />
+                      <p>Nada en “{ESTADOS[clave].label}”{soloMios ? ' asignado a ti' : ''}.</p>
+                    </div>
+                  ) : (
+                    lista.map((t, i) => (
+                      <TarjetaTrabajo key={t.id} trabajo={t} indice={i} alTocar={() => router.push(`/trabajo/${t.id}`)} />
+                    ))
+                  )}
+                </section>
+              )
+            })}
+          </div>
           <div style={{ height: 80 }} />
         </div>
 

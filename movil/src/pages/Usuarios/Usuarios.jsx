@@ -64,10 +64,10 @@ export default function Usuarios() {
           <IonRefresherContent />
         </IonRefresher>
 
-        <div className="hd-contenedor">
+        <div className="hd-contenedor" style={{ maxWidth: 1080 }}>
           {cargando ? (
             <div className="hd-vacio"><IonSpinner name="crescent" /></div>
-          ) : usuarios.map(u => (
+          ) : (<div className={styles.grilla}>{usuarios.map(u => (
             <div key={u.id} className={`${styles.usuario} ${!u.activo ? styles.inactivo : ''}`}>
               <div className={`${styles.avatar} ${styles[u.rol]}`}>{iniciales(u.nombre)}</div>
               <div className={styles.datos}>
@@ -88,7 +88,7 @@ export default function Usuarios() {
                 />
               )}
             </div>
-          ))}
+          ))}</div>)}
           <div style={{ height: 80 }} />
         </div>
 

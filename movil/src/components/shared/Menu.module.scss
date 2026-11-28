@@ -15,8 +15,9 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: var(--hd-tarjeta);
-  border: 1px solid var(--hd-borde);
+  background: linear-gradient(160deg, var(--hd-tarjeta-2), var(--hd-fondo));
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,25 +94,51 @@
 
 .lista {
   background: transparent;
-  padding: 8px 10px;
+  padding: 4px 10px;
+}
+
+.grupo {
+  margin: 12px 12px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hd-texto-tenue);
 }
 
 .item {
   --background: transparent;
+  --background-hover: var(--hd-tarjeta);
+  --background-hover-opacity: 1;
   --border-radius: 10px;
   --color: var(--hd-texto-suave);
   --min-height: 46px;
+  position: relative;
   margin-bottom: 2px;
   font-size: 15px;
 
-  ion-icon { color: var(--hd-texto-tenue); }
+  ion-icon { color: var(--hd-texto-tenue); transition: color 0.15s; }
 }
 
 .activo {
-  --background: var(--hd-tarjeta);
+  --background: linear-gradient(90deg, rgba(212, 175, 55, 0.14), var(--hd-tarjeta) 70%);
   --color: var(--hd-texto);
+  font-weight: 600;
 
   ion-icon { color: var(--hd-dorado); }
+
+  // Indicador dorado a la izquierda
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--hd-dorado);
+    z-index: 2;
+  }
 }
 
 .pie {

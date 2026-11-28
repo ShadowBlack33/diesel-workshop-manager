@@ -44,17 +44,26 @@ export default function SelectorEstado({ trabajoId, estado, alCambiar }) {
     cambiar(nuevo)
   }
 
+  const claves = Object.keys(ESTADOS)
+  const indiceActual = Math.max(0, claves.indexOf(estado))
+
   return (
-    <div className={styles.selector}>
-      {Object.entries(ESTADOS).map(([clave, { label }]) => (
+    <div
+      className={styles.selector}
+      role="radiogroup"
+      aria-label="Estado de la orden"
+      style={{ '--progreso': indiceActual / (claves.length - 1), '--color-actual': ESTADOS[estado]?.hex }}>
+      {claves.map((clave, i) => (
         <button
           key={clave}
           type="button"
+          role="radio"
+          aria-checked={estado === clave}
           disabled={guardando}
           onClick={() => elegir(clave)}
-          className={`${styles.opcion} ${styles[clave]} ${estado === clave ? styles.activo : ''}`}>
+          className={`${styles.opcion} ${styles[clave]} ${i < indiceActual ? styles.hecho : ''} ${estado === clave ? styles.activo : ''}`}>
           <span className={styles.luz} />
-          {label}
+          {ESTADOS[clave].label}
         </button>
       ))}
     </div>

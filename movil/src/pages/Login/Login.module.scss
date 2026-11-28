@@ -1,5 +1,8 @@
 .contenido {
-  --background: radial-gradient(120% 60% at 50% 0%, #1A1D27 0%, var(--hd-fondo) 60%);
+  --background:
+    radial-gradient(60% 40% at 50% 0%, rgba(212, 175, 55, 0.16), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 10px),
+    radial-gradient(120% 60% at 50% 0%, #1A1D27 0%, var(--hd-fondo) 60%);
 }
 
 .centro {
@@ -18,8 +21,8 @@
   height: 72px;
   margin: 0 auto 16px;
   border-radius: 20px;
-  background: var(--hd-tarjeta);
-  border: 1px solid var(--hd-borde);
+  background: linear-gradient(160deg, var(--hd-tarjeta-2), var(--hd-fondo));
+  border: 1px solid rgba(212, 175, 55, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,7 +30,7 @@
   font-weight: 800;
   color: var(--hd-dorado);
   letter-spacing: -1px;
-  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.08);
+  box-shadow: 0 14px 40px rgba(212, 175, 55, 0.18), 0 0 0 6px rgba(212, 175, 55, 0.05);
 
   span { color: #C0C4CC; }
 }

@@ -16,10 +16,10 @@ export default function Menu() {
   const { pathname } = useLocation()
   const router = useIonRouter()
 
-  const opciones = [
-    ...userRoutes.filter(r => r.enMenu),
-    ...adminRoutes.filter(r => r.enMenu && r.roles.includes(usuario.rol)),
-  ]
+  const grupos = [
+    { titulo: 'Taller', opciones: userRoutes.filter(r => r.enMenu) },
+    { titulo: 'Administración', opciones: adminRoutes.filter(r => r.enMenu && r.roles.includes(usuario.rol)) },
+  ].filter(g => g.opciones.length > 0)
 
   async function salir() {
     await cerrarSesion()
@@ -45,20 +45,27 @@ export default function Menu() {
           </div>
         </div>
 
-        <IonList lines="none" className={styles.lista}>
-          {opciones.map(op => (
-            <IonMenuToggle key={op.path} autoHide={false}>
-              <IonItem
-                routerLink={op.path}
-                routerDirection="root"
-                detail={false}
-                className={`${styles.item} ${pathname.startsWith(op.path) ? styles.activo : ''}`}>
-                <IonIcon slot="start" icon={op.icono} />
-                <IonLabel>{op.titulo}</IonLabel>
-              </IonItem>
-            </IonMenuToggle>
-          ))}
-        </IonList>
+        {grupos.map(grupo => (
+          <IonList key={grupo.titulo} lines="none" className={styles.lista}>
+            <p className={styles.grupo}>{grupo.titulo}</p>
+            {grupo.opciones.map(op => {
+              const activo = pathname.startsWith(op.path)
+              return (
+                <IonMenuToggle key={op.path} autoHide={false}>
+                  <IonItem
+                    routerLink={op.path}
+                    routerDirection="root"
+                    detail={false}
+                    aria-current={activo ? 'page' : undefined}
+                    className={`${styles.item} ${activo ? styles.activo : ''}`}>
+                    <IonIcon slot="start" icon={op.icono} />
+                    <IonLabel>{op.titulo}</IonLabel>
+                  </IonItem>
+                </IonMenuToggle>
+              )
+            })}
+          </IonList>
+        ))}
       </IonContent>
 
       <IonFooter className={styles.pie}>

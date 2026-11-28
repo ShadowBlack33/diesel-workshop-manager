@@ -1,10 +1,10 @@
 import { IonIcon, IonRippleEffect } from '@ionic/react'
 import { personOutline, timeOutline, alertCircle } from 'ionicons/icons'
-import { descripcionObjeto, esUrgente, nombreServicio, tiempoTranscurrido } from '../../helpers/formato'
+import { descripcionObjeto, esUrgente, iniciales, nombreServicio, tiempoTranscurrido } from '../../helpers/formato'
 import styles from './TarjetaTrabajo.module.scss'
 
 /** Tarjeta de una orden en el tablero */
-export default function TarjetaTrabajo({ trabajo, alTocar }) {
+export default function TarjetaTrabajo({ trabajo, alTocar, indice = 0 }) {
   const urgente = esUrgente(trabajo)
   const servicios = trabajo.servicios ?? []
 
@@ -12,6 +12,7 @@ export default function TarjetaTrabajo({ trabajo, alTocar }) {
     <button
       type="button"
       onClick={() => alTocar(trabajo)}
+      style={{ animationDelay: `${Math.min(indice, 8) * 40}ms` }}
       className={`ion-activatable ${styles.tarjeta} ${styles[trabajo.estado]} ${urgente ? styles.urgente : ''}`}>
       <div className={styles.fila}>
         <span className={styles.numero}>#{trabajo.numero}</span>
@@ -38,11 +39,18 @@ export default function TarjetaTrabajo({ trabajo, alTocar }) {
       )}
 
       <div className={styles.pie}>
-        <span className={trabajo.tecnico ? '' : styles.sinAsignar}>
-          <IonIcon icon={personOutline} /> {trabajo.tecnico?.nombre ?? 'Sin asignar'}
-        </span>
+        {trabajo.tecnico ? (
+          <span className={styles.tecnico}>
+            <span className={styles.avatar} aria-hidden="true">{iniciales(trabajo.tecnico.nombre)}</span>
+            {trabajo.tecnico.nombre}
+          </span>
+        ) : (
+          <span className={styles.sinAsignar}>
+            <IonIcon icon={personOutline} /> Sin asignar
+          </span>
+        )}
         <span>
-          <IonIcon icon={timeOutline} /> {tiempoTranscurrido(trabajo.fechaIngreso)}
+          <IonIcon icon={timeOutline} /> {tiempoTranscurrido(trabajo.fechaIngreso).replace(/^(alrededor de|menos de|casi|más de) /, "")}
         </span>
       </div>
       <IonRippleEffect />

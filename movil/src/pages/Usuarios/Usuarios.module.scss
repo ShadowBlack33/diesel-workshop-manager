@@ -77,3 +77,12 @@
 .gerente    { background: rgba(212, 175, 55, 0.15); color: var(--hd-dorado); }
 .secretaria { background: rgba(96, 165, 250, 0.15); color: #93C5FD; }
 .tecnico    { background: rgba(111, 174, 38, 0.15); color: #A3D468; }
+
+// Dos columnas de usuarios en pantallas anchas
+@media (min-width: 992px) {
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+}

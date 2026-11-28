@@ -24,11 +24,13 @@ ion-modal {
 
 // Tarjeta base reutilizable
 .hd-card {
-  background: var(--hd-tarjeta);
+  background: linear-gradient(180deg, rgba(34, 37, 47, 0.55), transparent 90px), var(--hd-tarjeta);
   border: 1px solid var(--hd-borde);
   border-radius: var(--hd-radio);
   padding: 14px 16px;
   margin-bottom: 12px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  animation: hd-entrar 0.28s ease both;
 }
 
 .hd-titulo-seccion {
@@ -37,6 +39,8 @@ ion-modal {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--hd-texto-tenue);
+  position: relative;
+  padding-left: 11px;
   margin: 0 0 10px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--hd-borde);
@@ -44,6 +48,18 @@ ion-modal {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.hd-titulo-seccion::before {
+  // Acento dorado de la marca
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  height: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--hd-dorado);
 }
 
 .hd-vacio {
@@ -62,4 +78,43 @@ ion-modal {
 .leaflet-container {
   background: var(--hd-tarjeta-2);
   font-family: inherit;
+}
+
+// ---------- Detalles de interacción ----------
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--hd-dorado);
+  outline-offset: 2px;
+}
+
+ion-searchbar {
+  --placeholder-color: var(--hd-texto-tenue);
+  --icon-color: var(--hd-dorado);
+}
+
+ion-fab-button {
+  --box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.35);
+}
+
+// Scrollbars discretas en escritorio
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hd-borde) transparent;
+}
+
+@keyframes hd-entrar {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

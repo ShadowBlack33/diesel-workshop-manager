@@ -1,28 +1,54 @@
 .selector {
+  --progreso: 0;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: 4px;
+  padding-top: 2px;
+
+  // Riel de fondo y riel recorrido, detrás de los puntos
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 17px;
+    left: 12.5%;
+    height: 3px;
+    border-radius: 3px;
+  }
+  &::before {
+    right: 12.5%;
+    background: var(--hd-borde);
+  }
+  &::after {
+    width: calc(75% * var(--progreso));
+    background: linear-gradient(90deg, var(--hd-pendiente), var(--color-actual, var(--hd-dorado)));
+    transition: width 0.35s ease;
+  }
 }
 
 .opcion {
   --color-estado: var(--hd-texto-tenue);
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 10px 4px;
+  gap: 8px;
+  padding: 6px 2px 4px;
+  border: 0;
   border-radius: 12px;
-  border: 1px solid var(--hd-borde);
-  background: var(--hd-tarjeta);
+  background: transparent;
   color: var(--hd-texto-tenue);
   font: inherit;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: color 0.15s;
 
-  &:disabled { opacity: 0.6; }
-  &:active { transform: scale(0.96); }
+  &:disabled { opacity: 0.6; cursor: progress; }
+  &:hover .luz { transform: scale(1.12); }
+  &:focus-visible { outline: 2px solid var(--hd-dorado); outline-offset: 2px; }
 }
 
 .pendiente  { --color-estado: var(--hd-pendiente); }
@@ -31,21 +57,41 @@
 .entregado  { --color-estado: var(--hd-entregado); }
 
 .luz {
-  width: 12px;
-  height: 12px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: var(--color-estado);
-  opacity: 0.35;
+  background: var(--hd-fondo);
+  border: 3px solid var(--hd-borde);
+  transition: transform 0.15s, border-color 0.2s, background 0.2s;
+}
+
+// Etapas ya recorridas
+.hecho {
+  color: var(--hd-texto-suave);
+
+  .luz {
+    border-color: var(--color-estado);
+    background: var(--color-estado);
+  }
 }
 
 .activo {
-  border-color: var(--color-estado);
   color: var(--hd-texto);
-  font-weight: 600;
-  background: color-mix(in srgb, var(--color-estado) 14%, var(--hd-tarjeta));
+  font-weight: 700;
 
   .luz {
-    opacity: 1;
-    box-shadow: 0 0 10px var(--color-estado);
+    border-color: var(--color-estado);
+    background: var(--hd-fondo);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-estado) 25%, transparent), 0 0 14px var(--color-estado);
+
+    &::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-estado);
+    }
   }
 }

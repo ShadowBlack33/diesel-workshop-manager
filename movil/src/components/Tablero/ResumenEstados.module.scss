@@ -8,11 +8,12 @@
 .luz {
   --color-estado: var(--hd-texto-tenue);
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 12px 12px 10px;
+  padding: 12px 12px 11px;
   border-radius: var(--hd-radio);
   border: 1px solid var(--hd-borde);
   background: var(--hd-tarjeta);
@@ -20,13 +21,27 @@
   font: inherit;
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  transition: border-color 0.2s, background 0.2s, transform 0.1s;
 
   &:active { transform: scale(0.97); }
+  &:focus-visible { outline: 2px solid var(--color-estado); outline-offset: 2px; }
+
+  // Línea inferior del color del estado
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--color-estado);
+    opacity: 0.25;
+    transition: opacity 0.2s;
+  }
 }
 
 .pendiente  { --color-estado: var(--hd-pendiente); }
-.en_proceso  { --color-estado: var(--hd-proceso); }
+.en_proceso { --color-estado: var(--hd-proceso); }
 .listo      { --color-estado: var(--hd-listo); }
 
 .punto {
@@ -35,14 +50,16 @@
   border-radius: 50%;
   background: var(--color-estado);
   opacity: 0.5;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .numero {
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--hd-texto-suave);
+  font-variant-numeric: tabular-nums;
 }
 
 .etiqueta {
@@ -54,10 +71,12 @@
   border-color: var(--color-estado);
   background: color-mix(in srgb, var(--color-estado) 12%, var(--hd-tarjeta));
 
+  &::after { opacity: 1; }
+
   .punto {
     opacity: 1;
     box-shadow: 0 0 10px var(--color-estado);
   }
   .numero   { color: var(--color-estado); }
-  .etiqueta { color: var(--hd-texto); }
+  .etiqueta { color: var(--hd-texto); font-weight: 500; }
 }

@@ -71,7 +71,7 @@ export default function Historial() {
           <IonRefresherContent />
         </IonRefresher>
 
-        <div className="hd-contenedor">
+        <div className="hd-contenedor" style={{ maxWidth: 1080 }}>
           <IonSearchbar
             placeholder="Cliente, placa o referencia"
             value={busqueda}
@@ -109,9 +109,11 @@ export default function Historial() {
           ) : trabajos.length === 0 ? (
             <div className="hd-vacio">No hay órdenes con esos filtros.</div>
           ) : (
-            trabajos.map(t => (
-              <TarjetaTrabajo key={t.id} trabajo={t} alTocar={() => router.push(`/trabajo/${t.id}`)} />
-            ))
+            <div className={styles.grilla}>
+              {trabajos.map((t, i) => (
+                <TarjetaTrabajo key={t.id} trabajo={t} indice={i} alTocar={() => router.push(`/trabajo/${t.id}`)} />
+              ))}
+            </div>
           )}
 
           <IonInfiniteScroll disabled={trabajos.length >= total} onIonInfinite={masResultados}>

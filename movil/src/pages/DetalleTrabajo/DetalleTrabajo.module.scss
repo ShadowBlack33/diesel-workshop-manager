@@ -12,3 +12,21 @@
   text-transform: none;
   font-weight: 600;
 }
+
+.ancho {
+  max-width: 1180px;
+}
+
+// En pantallas anchas: datos a la izquierda, fotos y bitácora a la derecha
+@media (min-width: 992px) {
+  .columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 14px;
+    align-items: start;
+  }
+}
+
+.columna {
+  min-width: 0;
+}
