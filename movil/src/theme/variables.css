@@ -1,0 +1,57 @@
+/* Paleta de Herramientas Diesel: fondo oscuro, acento dorado */
+:root {
+  --hd-fondo:        #0F1117;
+  --hd-tarjeta:      #1A1D27;
+  --hd-tarjeta-2:    #22252F;
+  --hd-borde:        #2A2D3A;
+  --hd-texto:        #F1F5F9;
+  --hd-texto-suave:  #9AA0AD;
+  --hd-texto-tenue:  #6B7180;
+  --hd-dorado:       #D4AF37;
+  --hd-dorado-claro: #F0C040;
+
+  --hd-pendiente:    #E24B4A;
+  --hd-proceso:      #EF9F27;
+  --hd-listo:        #639922;
+  --hd-entregado:    #8A8F9C;
+
+  --hd-radio:        14px;
+
+  --ion-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ion-background-color:     var(--hd-fondo);
+  --ion-background-color-rgb: 15, 17, 23;
+  --ion-text-color:           var(--hd-texto);
+  --ion-text-color-rgb:       241, 245, 249;
+
+  --ion-toolbar-background:   var(--hd-fondo);
+  --ion-toolbar-border-color: var(--hd-borde);
+  --ion-item-background:      var(--hd-tarjeta);
+  --ion-card-background:      var(--hd-tarjeta);
+  --ion-border-color:         var(--hd-borde);
+  --ion-tab-bar-background:   var(--hd-tarjeta);
+
+  --ion-color-primary:          #D4AF37;
+  --ion-color-primary-rgb:      212, 175, 55;
+  --ion-color-primary-contrast: #0F1117;
+  --ion-color-primary-contrast-rgb: 15, 17, 23;
+  --ion-color-primary-shade:    #BB9A30;
+  --ion-color-primary-tint:     #D8B74B;
+
+  --ion-color-danger:  #E24B4A;
+  --ion-color-danger-rgb: 226, 75, 74;
+  --ion-color-danger-shade: #C74241;
+  --ion-color-danger-tint: #E55D5C;
+
+  --ion-color-warning: #EF9F27;
+  --ion-color-warning-rgb: 239, 159, 39;
+  --ion-color-warning-contrast: #0F1117;
+  --ion-color-warning-shade: #D28C22;
+  --ion-color-warning-tint: #F1A93D;
+
+  --ion-color-success: #6FAE26;
+  --ion-color-success-rgb: 111, 174, 38;
+  --ion-color-success-contrast: #0F1117;
+  --ion-color-success-shade: #629921;
+  --ion-color-success-tint: #7DB63C;
+}
